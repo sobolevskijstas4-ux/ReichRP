@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ReichRP Loading Screen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: Arial, sans-serif;
+        }
+        #slideshow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out; /* Плавный переход в 1.5 секунды */
+        }
+        .slide.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="slideshow">
+        <!-- Сюда скрипт сам вставит твои картинки -->
+    </div>
+
+    <script>
+        // НАСТРОЙКА: Укажи здесь точное количество твоих картинок
+        const totalImages = 12; 
+        
+        // НАСТРОЙКА: Время показа одного фото в миллисекундах (20 секунд = 20000)
+        const displayTime = 20000; 
+
+        const slideshowContainer = document.getElementById('slideshow');
+
+        // Автоматически генерируем слайды от 1 до totalImages
+        for (let i = 1; i <= totalImages; i++) {
+            const slide = document.createElement('div');
+            slide.className = 'slide';
+            // Картинки должны лежать в той же папке, что и этот файл index.html
+            slide.style.backgroundImage = `url('${i}.jpg')`;
+            if (i === 1) slide.classList.add('active');
+            slideshowContainer.appendChild(slide);
+        }
+
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        // Запуск цикла слайдшоу
+        setInterval(nextSlide, displayTime);
+    </script>
+
+</body>
+</html>
